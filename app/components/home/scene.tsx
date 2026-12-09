@@ -5,14 +5,9 @@ import { lab, projects, techLabels } from "../../data/projects";
 import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import { Arrow, ArrowUp, Discord, GitHub, LinkedIn } from "../icons";
+import { EMAIL, LINKS } from "../../data/site";
 import { startScene } from "./engine";
 
-const EMAIL = "lukatizic7@gmail.com";
-const LINKS = {
-  github: "https://github.com/LukaTizic",
-  linkedin: "https://www.linkedin.com/in/luka-tizi%C4%87-529a1b240/",
-  discord: "https://discord.gg/eSaDWyuUwS",
-};
 
 const Chips = ({ tech }: { tech: string[] }) => (
   <ul className="chips" aria-label="Tech stack">

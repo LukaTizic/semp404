@@ -1,8 +1,8 @@
 "use client";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import React, { useState } from "react";
+import { EMAIL as CONTACT_EMAIL } from "../data/site";
 
-const CONTACT_EMAIL = "lukatizic7@gmail.com";
 const MESSAGE_MAX = 5000;
 
 const topics = [

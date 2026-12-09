@@ -4,6 +4,7 @@ import { Dust } from "../components/dust";
 import { Discord, GitHub, LinkedIn, Mail } from "../components/icons";
 import { SiteFooter } from "../components/site-footer";
 import { SiteNav } from "../components/site-nav";
+import { EMAIL, LINKS } from "../data/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,15 +13,15 @@ export const metadata: Metadata = {
 };
 
 const direct = [
-  { icon: <Mail />, href: "mailto:lukatizic7@gmail.com", label: "Email", handle: "lukatizic7@gmail.com" },
+  { icon: <Mail />, href: `mailto:${EMAIL}`, label: "Email", handle: EMAIL },
   {
     icon: <LinkedIn />,
-    href: "https://www.linkedin.com/in/luka-tizi%C4%87-529a1b240/",
+    href: LINKS.linkedin,
     label: "LinkedIn",
     handle: "Luka Tizić",
   },
-  { icon: <GitHub />, href: "https://github.com/LukaTizic", label: "GitHub", handle: "@LukaTizic" },
-  { icon: <Discord />, href: "https://discord.gg/eSaDWyuUwS", label: "Discord", handle: "Join my server" },
+  { icon: <GitHub />, href: LINKS.github, label: "GitHub", handle: "@LukaTizic" },
+  { icon: <Discord />, href: LINKS.discord, label: "Discord", handle: "Join my server" },
 ];
 
 export default function Contact() {
