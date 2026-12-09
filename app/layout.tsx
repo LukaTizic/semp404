@@ -72,13 +72,20 @@ const calSans = LocalFont({
   variable: "--font-calsans",
 });
 
+// Roman inscription capitals for the SEMPER mark (Cinzel, SIL Open Font License)
+const roman = LocalFont({
+  src: "../public/fonts/Cinzel-SemiBold.woff2",
+  variable: "--font-roman",
+  weight: "600",
+});
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={[inter.variable, calSans.variable].join(" ")}>
+    <html lang="en" className={[inter.variable, calSans.variable, roman.variable].join(" ")}>
       <head>
         <Analytics />
       </head>

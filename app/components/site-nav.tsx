@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LegionMark } from "./legion-mark";
 
 /**
- * The bar across the top of every page. On the home page it stays clear and hides the logo until
- * the big wordmark has scrolled away; everywhere else it turns solid as soon as the page moves.
+ * The bar across the top of every page. On the home page it stays clear over the hero and carries the
+ * SEMPER legion mark; everywhere else it shows the semperor logo and turns solid as soon as the page moves.
  * The labels sit in .hk spans so the once-per-visit "hack" on the home page can scramble them too.
  */
 export function SiteNav({ home = false }: { home?: boolean }) {
@@ -32,13 +33,17 @@ export function SiteNav({ home = false }: { home?: boolean }) {
   return (
     <header className={`top${home ? " home" : ""}${solid ? " solid" : ""}`}>
       <nav aria-label="Main">
-        <Link className="logo" href="/" aria-label="semperor, home">
-          semp
-          <span className="swap" aria-hidden="true">
-            <span className="s-a">eror</span>
-            <span className="s-b">404</span>
-          </span>
-        </Link>
+        {home ? (
+          <LegionMark />
+        ) : (
+          <Link className="logo" href="/" aria-label="semperor, home">
+            semp
+            <span className="swap" aria-hidden="true">
+              <span className="s-a">eror</span>
+              <span className="s-b">404</span>
+            </span>
+          </Link>
+        )}
         <div className="links">
           {links.map((l) => (
             <Link
