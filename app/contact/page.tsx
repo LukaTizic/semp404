@@ -25,7 +25,7 @@ const direct = [
 
 export default function Contact() {
   return (
-    <>
+    <div className="shell">
       <Dust density={0.8} />
       <SiteNav />
       <main className="page max-w-6xl px-6 pt-32 pb-24 mx-auto md:pt-40 lg:px-8">
@@ -82,6 +82,6 @@ export default function Contact() {
         </div>
       </main>
       <SiteFooter />
-    </>
+    </div>
   );
 }

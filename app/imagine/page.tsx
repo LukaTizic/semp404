@@ -46,7 +46,7 @@ export default function Imagine() {
   const [feature, ...rest] = photos;
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className="shell relative text-white">
       <Dust density={0.45} />
       <SiteNav />
 
