@@ -1,5 +1,5 @@
 /**
- * SEMPER · X with a legion-style emblem: a laurel wreath around the numeral X, drawn as a small SVG.
+ * SEMPER followed by its numeral: a laurel wreath around a Roman X, drawn as a small SVG, so it reads "Semper X".
  * "Semper" is Latin for "always", so it stays in the corner of the home page the whole time.
  */
 
@@ -65,15 +65,11 @@ export function LegionEmblem({ className }: { className?: string }) {
 
 export function LegionMark() {
   return (
-    <a className="mark" href="#home" aria-label="semperor, back to top">
-      <LegionEmblem className="mark-emblem" />
+    <a className="mark" href="#home" aria-label="Semper X, semperor, back to top">
       <span className="mark-text">
         <span className="hk">SEMPER</span>
-        {/* the interpunct is how Roman inscriptions separate words */}
-        <span className="mark-x">
-          <span className="mark-dot">·</span>X
-        </span>
       </span>
+      <LegionEmblem className="mark-emblem" />
     </a>
   );
 }

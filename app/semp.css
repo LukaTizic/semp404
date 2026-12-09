@@ -152,7 +152,7 @@ html.hacked .logo .s-b { opacity: 1; transform: none; }
   .logo:hover .s-b { opacity: 1; transform: none; }
 }
 /* the SEMPER legion mark in the corner of the home page */
-.mark { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--z2); }
+.mark { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--z2); }
 .mark-emblem { width: 30px; height: 30px; flex: none; overflow: visible; }
 .mark-emblem .wreath { color: var(--z4); transition: color 300ms ease; }
 .mark-emblem .numeral { color: #fff; }
@@ -162,12 +162,9 @@ html.hacked .logo .s-b { opacity: 1; transform: none; }
   .mark:hover .wreath { color: var(--z2); }
 }
 .mark-text { display: inline-flex; align-items: baseline; white-space: nowrap; }
-.mark-x { display: inline-flex; align-items: baseline; transition: opacity 200ms ease; }
-.mark-dot { margin: 0 0.12em; color: var(--z5); }
-html.hacked .mark-x { opacity: 0; }
 html.hacked .mark .wreath { color: var(--red); }
 html.hacked .mark .numeral { color: var(--red); }
-@media (max-width: 420px) { .mark { gap: 7px; } .mark-emblem { width: 25px; height: 25px; } .mark-text { font-size: 11.5px; letter-spacing: 0.16em; margin-right: -0.16em; } .mark-dot { margin: 0 0.08em; } }
+@media (max-width: 420px) { .mark { gap: 7px; } .mark-emblem { width: 25px; height: 25px; } .mark-text { font-size: 11.5px; letter-spacing: 0.16em; margin-right: -0.16em; } }
 .top .links { display: flex; gap: clamp(18px, 3vw, 32px); font-size: 15px; }
 .top .links a { text-decoration: none; color: var(--z4); transition: color 200ms ease; }
 .top .links a[aria-current="page"] { color: #fff; }
