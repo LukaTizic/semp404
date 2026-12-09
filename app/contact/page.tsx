@@ -45,10 +45,11 @@ export default function Contact() {
           </section>
 
           <section
-            className="lg:col-span-3 lg:col-start-3 lg:row-span-2 lg:row-start-1 rise-2"
+            className="lg:col-span-3 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col rise-2"
             aria-label="Contact form"
           >
-            <div className="panel p-6 sm:p-8">
+            {/* On desktop the card stretches to the left column's height and the message box takes up the slack */}
+            <div className="panel p-6 sm:p-8 lg:flex lg:flex-1 lg:flex-col">
               <h2 className="text-2xl text-zinc-100">Send me a message</h2>
               <p className="mt-1 mb-8 text-sm text-zinc-500">It goes straight to my inbox.</p>
               <ContactForm />

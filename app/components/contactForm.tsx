@@ -72,7 +72,7 @@ export function ContactForm() {
 		return (
 			<div
 				role="status"
-				className="flex flex-col items-center justify-center px-4 py-16 text-center animate-fade-up"
+				className="flex flex-col items-center justify-center px-4 py-16 text-center animate-fade-up lg:flex-1"
 			>
 				<span className="flex items-center justify-center w-14 h-14 mb-6 border rounded-full border-emerald-500/40 bg-emerald-500/10 text-emerald-400">
 					<CheckCircle2 size={26} />
@@ -100,7 +100,7 @@ export function ContactForm() {
 	const sending = status === "sending";
 
 	return (
-		<form onSubmit={onSubmit} className="relative space-y-5">
+		<form onSubmit={onSubmit} className="relative space-y-5 lg:flex lg:flex-1 lg:flex-col">
 			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
 				<div>
 					<label htmlFor="name" className="block mb-2 text-sm text-zinc-300 font-medium">
@@ -171,7 +171,7 @@ export function ContactForm() {
 				</select>
 			</div>
 
-			<div>
+			<div className="lg:flex lg:flex-1 lg:flex-col">
 				<div className="flex items-baseline justify-between mb-2">
 					<label htmlFor="message" className="text-sm text-zinc-300 font-medium">
 						Message
@@ -192,7 +192,7 @@ export function ContactForm() {
 					placeholder="Tell me about your project, timeline and budget."
 					aria-invalid={!!fieldErrors.message}
 					aria-describedby={fieldErrors.message ? "message-error" : undefined}
-					className={`${fieldClass(fieldErrors.message)} resize-y min-h-[140px]`}
+					className={`${fieldClass(fieldErrors.message)} resize-y min-h-[140px] lg:flex-1 lg:resize-none`}
 				/>
 				{fieldErrors.message && (
 					<p id="message-error" className="mt-1.5 text-xs text-[#ff6b7a]">
