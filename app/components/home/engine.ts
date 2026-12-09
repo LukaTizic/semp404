@@ -5,6 +5,7 @@
  * scatter around the pointer, drift as dust behind the projects and gather into "hello" above the
  * contact block. The first time the name glitches in a visit, every label on screen scrambles into
  * semp404 for a moment, the particles flicker error red and a small terminal reports the outage.
+ * On phones (under 700px) the name is plain type instead, and only its ending glitches into 404.
  *
  * startScene() wires all of that to the markup in <Scene /> and returns a cleanup function.
  */
@@ -70,7 +71,7 @@ export function startScene(root: HTMLElement): () => void {
   let hackOrig: string[] = [];
   const pageTitle = document.title;
 
-  function scramble(el: HTMLElement, from: string, to: string, dur: number, delay: number) {
+  function scramble(el: HTMLElement, from: string, to: string, dur: number, delay: number, glyphs = GLYPHS) {
     return new Promise<void>((res) =>
       later(() => {
         const t0s = performance.now();
@@ -81,7 +82,7 @@ export function startScene(root: HTMLElement): () => void {
           const p = Math.min(1, (now - t0s) / dur);
           let out = "";
           for (let i = 0; i < len; i++)
-            out += p >= at[i] ? to[i] || "" : p < 0.12 ? from[i] || "" : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            out += p >= at[i] ? to[i] || "" : p < 0.12 ? from[i] || "" : glyphs[Math.floor(Math.random() * glyphs.length)];
           el.textContent = out;
           if (p < 1) requestAnimationFrame(step);
           else {
@@ -277,6 +278,10 @@ export function startScene(root: HTMLElement): () => void {
   const g = cv?.getContext("2d");
   const h1 = q("#h1");
   const ws = q("#wordSlot"), hs = q("#helloSlot"), im = q("#imagineLink");
+  // below 700px the name is plain type (.mark in CSS); particles only drift and write "hello"
+  const mark = q("#mark"), mk = mark?.querySelector(".mk") as HTMLElement | null, sfx = mark?.querySelector(".sfx") as HTMLElement | null;
+  const phone = window.matchMedia("(max-width: 699px)");
+  let wordOn = true;
   if (!g) {
     document.documentElement.classList.add("still");
     return () => {
@@ -343,26 +348,12 @@ export function startScene(root: HTMLElement): () => void {
     return a;
   };
 
-  function build() {
-    const r = ws.getBoundingClientRect(), w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(r.height));
-    const m = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
-    let fs = parseFloat(getComputedStyle(h1).fontSize);
-    m.font = font(fs);
-    let full = m.measureText("semperor").width;
-    if (full > w * 0.96) {
-      fs *= (w * 0.96) / full;
-      m.font = font(fs);
-      full = m.measureText("semperor").width;
-    }
-    const x0 = (w - full) / 2, xs = x0 + m.measureText("semp").width;
+  function buildWord(w: number, h: number, x0: number, xs: number, fs: number) {
     const step = Math.max(1.4, Math.sqrt(inkCount(w, h, "semperor", x0, fs) / (N * 0.86)));
     const S = inkPts(w, h, "semp", x0, fs, step), E = inkPts(w, h, "eror", xs, fs, step), F = inkPts(w, h, "404", xs, fs, step);
     const order = shuffled(N);
     const byX = (P: Ink) => Array.from({ length: P.n }, (_, i) => i).sort((a, b) => P.x[a] - P.x[b] || P.y[a] - P.y[b]);
     const eo = byX(E), fo = byX(F), suf = Math.max(E.n, F.n);
-    AV.fill(0);
-    BV.fill(0);
-    GRP.fill(0);
     for (let k = 0; k < N; k++) {
       const i = order[k];
       if (k < S.n) {
@@ -384,6 +375,25 @@ export function startScene(root: HTMLElement): () => void {
       BY[i] = F.y[qf];
       BV[i] = F.e[qf];
     }
+  }
+
+  function build() {
+    wordOn = !(phone.matches && mk && sfx);
+    const r = ws.getBoundingClientRect(), w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(r.height));
+    const m = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+    let fs = parseFloat(getComputedStyle(h1).fontSize);
+    m.font = font(fs);
+    let full = m.measureText("semperor").width;
+    if (full > w * 0.96) {
+      fs *= (w * 0.96) / full;
+      m.font = font(fs);
+      full = m.measureText("semperor").width;
+    }
+    const x0 = (w - full) / 2, xs = x0 + m.measureText("semp").width;
+    AV.fill(0);
+    BV.fill(0);
+    GRP.fill(0);
+    if (wordOn) buildWord(w, h, x0, xs, fs);
     const hr = hs.getBoundingClientRect(), hw = Math.max(10, Math.round(hr.width)), hh = Math.max(10, Math.round(hr.height));
     const hfs = Math.min(hh * 0.86, (hw * 0.9) / 2.6);
     const hstep = Math.max(1.4, Math.sqrt(inkCount(hw, hh, "hello", 0, hfs) / (N * 0.72)));
@@ -391,7 +401,9 @@ export function startScene(root: HTMLElement): () => void {
     hello = inkPts(hw, hh, "hello", (hw - m.measureText("hello").width) / 2, hfs, hstep);
     const ho = shuffled(N);
     for (let k = 0; k < N; k++) HI[ho[k]] = k < hello.n ? k : -1;
-    im.style.left = `${x0 + full - im.offsetWidth - fs * 0.02}px`;
+    // Imagine sits under the end of the name; offsets ignore the type's fade-in, so this holds mid-animation
+    const end = wordOn || !mk ? x0 + full : mk.offsetLeft + mk.offsetWidth;
+    im.style.left = `${end - im.offsetWidth - fs * 0.02}px`;
     im.style.top = `${h / 2 + fs * 0.42}px`;
   }
   function resize() {
@@ -438,6 +450,19 @@ export function startScene(root: HTMLElement): () => void {
     return v - Math.floor(v);
   };
   let t0 = performance.now();
+  let markEnd = "eror", markGlitch = false, markRed = false;
+
+  // phones: the text ending follows the same loop as the particles, scrambling to 404 and back
+  function syncMark(want: string, glitch: boolean, red: boolean) {
+    if (!mark || !sfx) return;
+    if (want !== markEnd) {
+      markEnd = want;
+      // narrow glyphs only, so the big type never pokes past the edge of a phone screen
+      scramble(sfx, sfx.textContent || "", want, 480, 0, "<>-_/\\[]{}=+*^?!01404");
+    }
+    if (glitch !== markGlitch) mark.classList.toggle("glitch", (markGlitch = glitch));
+    if (red !== markRed) mark.classList.toggle("red", (markRed = red));
+  }
 
   function frame(now: number) {
     const c = g as CanvasRenderingContext2D;
@@ -458,6 +483,7 @@ export function startScene(root: HTMLElement): () => void {
     // error red while the site is hacked, flickering on the way in and out
     const hT = hackStart < 0 ? 99 : (now - hackStart) / 1000;
     const red = hT < 0.25 ? false : hT < 0.75 ? hash(gt, 1) > 0.4 : hT < 2.3 ? true : hT < 3.1 ? hash(gt, 2) > 0.6 : false;
+    if (!wordOn) syncMark(!rm && cyc >= 4.4 && cyc < 9.4 ? "404" : "eror", glitch, red);
     if (mx > -9000) {
       mxs += (mx - W / 2 - mxs) * 0.05;
       mys += (my - H / 2 - mys) * 0.05;
@@ -493,7 +519,8 @@ export function startScene(root: HTMLElement): () => void {
       } else {
         tx = DX[i] + mxs / (50 / MAG[i]);
         ty = DY[i] + mys / (50 / MAG[i]);
-        ta = DA[i] * (mode ? 0.6 : 1);
+        // dust dims while particles write a word; on phones the hero has no particle word, so it stays full
+        ta = DA[i] * (mode === 2 || (mode === 1 && wordOn) ? 0.6 : 1);
         k = 0.012;
         damp = 0.9;
       }

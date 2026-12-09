@@ -187,6 +187,36 @@ html.hacked .logo .s-b { opacity: 1; transform: none; }
   color: transparent;
 }
 html.still .slot h1 { color: #fff; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); }
+/* phones: the particle name reads small there, so the name is plain type sized to the screen.
+   The engine skips the particle word below 700px and only drives the glitch on the ending. */
+.mark { display: none; }
+@media (max-width: 699px) {
+  .slot h1, .mark { font-size: clamp(56px, calc((100vw - 48px) * 0.214), 120px); }
+  .mark {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: #fff;
+    pointer-events: none;
+    animation: markin 1.2s var(--ease) 0.2s both;
+  }
+  .hint { display: none; }
+}
+html.still .mark { display: none; }
+.mark .mk { display: inline-block; white-space: nowrap; }
+/* fixed width so the scrambling ending never shifts the word sideways */
+.mark .sfx { display: inline-block; width: 1.8em; text-align: left; }
+.mark.red { color: var(--red); }
+.mark.glitch .mk {
+  text-shadow: 2px 0 rgba(255, 45, 85, 0.85), -2px 0 rgba(45, 235, 255, 0.85);
+  animation: jit 0.16s steps(2) infinite;
+}
+@keyframes markin { from { opacity: 0; filter: blur(16px); } to { opacity: 1; filter: blur(0); } }
 .imagine {
   position: absolute;
   display: inline-flex;

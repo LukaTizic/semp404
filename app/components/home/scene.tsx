@@ -61,6 +61,12 @@ export function Scene() {
               <span>semperor</span>
               <span className="sr"> Luka Tizić, Frontend Developer</span>
             </h1>
+            {/* phones get the name as crisp type instead of particles; the ending still glitches into 404 */}
+            <span className="mark" id="mark" aria-hidden="true">
+              <span className="mk">
+                semp<span className="sfx">eror</span>
+              </span>
+            </span>
             <Link className="imagine" id="imagineLink" href="/imagine" aria-label="Imagine">
               <span className="hk">Imagine</span>
               <Arrow />
