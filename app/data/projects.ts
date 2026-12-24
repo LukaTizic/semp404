@@ -2,14 +2,17 @@ export type Project = {
   title: string;
   description: string;
   tech: string[];
+  /** a page on this site, under /lab */
+  href?: string;
   live?: string;
   github?: string;
 };
 
-/** Experiments hosted on this site, under /lab. Shown as the two big "New" cards. */
-export const lab: (Project & { id: "hole" | "watch"; href: string })[] = [
+/** The two big cards at the top. `id` picks the dot animation drawn by drawPreviews() in the home engine. */
+export const featured: (Project & { id: "hole" | "shop"; isNew?: boolean })[] = [
   {
     id: "hole",
+    isNew: true,
     title: "Fall Into a Black Hole",
     description:
       "A scroll story that falls into a black hole rendered live in the browser. Every frame traces light along curved paths, past the glowing disk and the photon sphere, through the event horizon, with live readouts of distance, escape speed and time slowdown.",
@@ -17,12 +20,12 @@ export const lab: (Project & { id: "hole" | "watch"; href: string })[] = [
     href: "/lab/black-hole",
   },
   {
-    id: "watch",
-    title: "Inside a Mechanical Watch",
+    id: "shop",
+    title: "Aeterna E-commerce",
     description:
-      "A 3D watch that keeps your local time, with a balance wheel beating six times a second. Scroll and it takes itself apart into labelled layers, then walks you through the mainspring, gear train, escapement and balance.",
-    tech: ["threejs", "webgl", "javascript"],
-    href: "/lab/watch",
+      "Explore, choose, and buy products effortlessly with a smooth interface and detailed product information for an optimal shopping experience.",
+    tech: ["nextjs", "typescript", "tailwind", "prisma", "zod", "stripe"],
+    live: "https://aeternaecommerce.vercel.app/",
   },
 ];
 
@@ -35,11 +38,11 @@ export const projects: Project[] = [
     live: "https://atomarium.vercel.app/",
   },
   {
-    title: "Aeterna E-commerce",
+    title: "Inside a Mechanical Watch",
     description:
-      "Explore, choose, and buy products effortlessly with a smooth interface and detailed product information for an optimal shopping experience.",
-    tech: ["nextjs", "typescript", "tailwind", "prisma", "zod", "stripe"],
-    live: "https://aeternaecommerce.vercel.app/",
+      "A 3D watch that keeps your local time, with a balance wheel beating six times a second. Scroll and it takes itself apart into labelled layers, then walks you through the mainspring, gear train, escapement and balance.",
+    tech: ["threejs", "webgl", "javascript"],
+    href: "/lab/watch",
   },
   {
     title: "Aeterna",
