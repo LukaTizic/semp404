@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { lab, projects, techLabels } from "../../data/projects";
+import { type Project, featured, projects, techLabels } from "../../data/projects";
 import { SiteFooter } from "../site-footer";
 import { SiteNav } from "../site-nav";
 import { Arrow, ArrowUp, Discord, GitHub, LinkedIn } from "../icons";
@@ -15,6 +15,33 @@ const Chips = ({ tech }: { tech: string[] }) => (
       <li key={t}>{techLabels[t] ?? t}</li>
     ))}
   </ul>
+);
+
+const Foot = ({ p }: { p: Project }) => (
+  <div className="foot">
+    {p.href ? (
+      <a href={p.href}>
+        Open the experience
+        <ArrowUp />
+      </a>
+    ) : p.live ? (
+      <a href={p.live} target="_blank" rel="noopener noreferrer">
+        Live demo
+        <ArrowUp />
+      </a>
+    ) : p.github ? (
+      <a href={p.github} target="_blank" rel="noopener noreferrer">
+        <GitHub size={16} />
+        View on GitHub
+        <ArrowUp />
+      </a>
+    ) : (
+      <span className="wip">
+        <i />
+        Work in progress
+      </span>
+    )}
+  </div>
 );
 
 export function Scene() {
@@ -112,7 +139,7 @@ export function Scene() {
             <p className="intro">A few things I&apos;ve designed and built, most of them live for you to try.</p>
 
             <div className="feat">
-              {lab.map((p) => (
+              {featured.map((p) => (
                 <article key={p.id} className="card big">
                   <div className="pv">
                     <canvas data-v={p.id} aria-hidden="true" />
@@ -120,16 +147,11 @@ export function Scene() {
                   <div className="body">
                     <h3>
                       {p.title}
-                      <span className="new">New</span>
+                      {p.isNew && <span className="new">New</span>}
                     </h3>
                     <p>{p.description}</p>
                     <Chips tech={p.tech} />
-                    <div className="foot">
-                      <a href={p.href}>
-                        Open the experience
-                        <ArrowUp />
-                      </a>
-                    </div>
+                    <Foot p={p} />
                   </div>
                 </article>
               ))}
@@ -141,25 +163,7 @@ export function Scene() {
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>
                   <Chips tech={p.tech} />
-                  <div className="foot">
-                    {p.live ? (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer">
-                        Live demo
-                        <ArrowUp />
-                      </a>
-                    ) : p.github ? (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer">
-                        <GitHub size={16} />
-                        View on GitHub
-                        <ArrowUp />
-                      </a>
-                    ) : (
-                      <span className="wip">
-                        <i />
-                        Work in progress
-                      </span>
-                    )}
-                  </div>
+                  <Foot p={p} />
                 </article>
               ))}
             </div>
