@@ -9,7 +9,7 @@ import { EMAIL, LINKS } from "../data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Luka Tizić, freelance frontend developer: new websites, web apps and redesigns.",
+    "Get in touch with Semperor, freelance frontend developer: new websites, web apps and redesigns.",
 };
 
 const direct = [
@@ -18,9 +18,9 @@ const direct = [
     icon: <LinkedIn />,
     href: LINKS.linkedin,
     label: "LinkedIn",
-    handle: "Luka Tizić",
+    handle: "Semperor",
   },
-  { icon: <GitHub />, href: LINKS.github, label: "GitHub", handle: "@LukaTizic" },
+  { icon: <GitHub />, href: LINKS.github, label: "GitHub", handle: "Semperor" },
   { icon: <Discord />, href: LINKS.discord, label: "Discord", handle: "Join my server" },
 ];
 

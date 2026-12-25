@@ -86,7 +86,7 @@ export function Scene() {
           <div className="slot" id="wordSlot">
             <h1 id="h1">
               <span>semperor</span>
-              <span className="sr"> Luka Tizić, Frontend Developer</span>
+              <span className="sr">, Frontend Developer</span>
             </h1>
             {/* phones get the name as crisp type instead of particles; the ending still glitches into 404 */}
             <span className="mark" id="mark" aria-hidden="true">

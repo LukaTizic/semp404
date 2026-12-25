@@ -7,18 +7,18 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Analytics } from "./components/analytics";
 
 const description =
-  "Luka Tizić is a frontend developer from Serbia building fast, responsive websites and web apps with React, Next.js and TypeScript. Available for freelance projects.";
+  "Semperor is a frontend developer from Serbia building fast, responsive websites and web apps with React, Next.js and TypeScript. Available for freelance projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://semperor.dev"),
   title: {
-    default: "Luka Tizić - Frontend Developer",
-    template: "%s · Luka Tizić",
+    default: "Semperor - Frontend Developer",
+    template: "%s · Semperor",
   },
   description,
-  authors: [{ name: "Luka Tizić", url: "https://semperor.dev" }],
+  authors: [{ name: "Semperor", url: "https://semperor.dev" }],
   keywords: [
-    "Luka Tizić",
+    "Semperor",
     "frontend developer",
     "React developer",
     "Next.js developer",
@@ -26,16 +26,16 @@ export const metadata: Metadata = {
     "freelance web developer",
   ],
   openGraph: {
-    title: "Luka Tizić - Frontend Developer",
+    title: "Semperor - Frontend Developer",
     description,
     url: "/",
-    siteName: "semperor",
+    siteName: "Semperor",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "semperor - Luka Tizić, Frontend Developer",
+        alt: "semperor, frontend developer",
       },
     ],
     locale: "en_US",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Luka Tizić - Frontend Developer",
+    title: "Semperor - Frontend Developer",
     description,
     card: "summary_large_image",
     images: ["/og.png"],

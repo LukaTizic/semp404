@@ -1,9 +1,9 @@
 /**
  * Contact details shown on the site, in one place.
- * To show a different address (e.g. a new semper inbox), change EMAIL here and it updates everywhere.
+ * hello@semperor.dev is forwarded to a private inbox. Change EMAIL here and it updates everywhere.
  * Where form messages are delivered is separate: CONTACT_TO_EMAIL in app/api/contact/route.ts.
  */
-export const EMAIL = "lukatizic7@gmail.com";
+export const EMAIL = "hello@semperor.dev";
 
 export const LINKS = {
   github: "https://github.com/LukaTizic",
