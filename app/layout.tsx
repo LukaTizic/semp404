@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     siteName: "Semperor",
     images: [
       {
-        url: "/og.png",
+        url: "/og.png?v=2",
         width: 1200,
         height: 630,
-        alt: "semperor, frontend developer",
+        alt: "semperor with a crown on the s, frontend developer",
       },
     ],
     locale: "en_US",
@@ -56,10 +56,15 @@ export const metadata: Metadata = {
     title: "Semperor - Frontend Developer",
     description,
     card: "summary_large_image",
-    images: ["/og.png"],
+    images: ["/og.png?v=2"],
   },
+  // ?v= makes browsers and chat apps fetch the new pictures instead of the ones they saved
   icons: {
-    shortcut: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 const inter = Inter({
