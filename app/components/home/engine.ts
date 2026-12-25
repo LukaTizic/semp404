@@ -413,6 +413,9 @@ export function startScene(root: HTMLElement): () => void {
   }
 
   let mx = -9999, my = -9999, mxs = 0, mys = 0;
+  // the pointer only plays with the background: over a card it does nothing, and stars behind a card ignore it
+  const cards = Array.from(root.querySelectorAll(".card"));
+  const inside = (b: DOMRect, x: number, y: number) => x > b.left && x < b.right && y > b.top && y < b.bottom;
   const onMove = (e: PointerEvent) => {
     mx = e.clientX;
     my = e.clientY;
@@ -468,7 +471,12 @@ export function startScene(root: HTMLElement): () => void {
     const hT = hackStart < 0 ? 99 : (now - hackStart) / 1000;
     const red = hT < 0.25 ? false : hT < 0.75 ? hash(gt, 1) > 0.4 : hT < 2.3 ? true : hT < 3.1 ? hash(gt, 2) > 0.6 : false;
     if (!wordOn) syncMark(!rm && cyc >= 4.4 && cyc < 9.4 ? "404" : "eror", glitch, red);
-    if (mx > -9000) {
+    const R = small ? 70 : 110, R2 = R * R;
+    // cards within reach of the pointer. Read every frame, since scrolling moves them under a still mouse
+    const near = mx < -9000 ? [] : cards.map((e) => e.getBoundingClientRect())
+      .filter((b) => mx > b.left - R && mx < b.right + R && my > b.top - R && my < b.bottom + R);
+    const play = mx > -9000 && !near.some((b) => inside(b, mx, my));
+    if (play) {
       mxs += (mx - W / 2 - mxs) * 0.05;
       mys += (my - H / 2 - mys) * 0.05;
     }
@@ -489,7 +497,6 @@ export function startScene(root: HTMLElement): () => void {
     }
     caught = [];
     c.clearRect(0, 0, W, H);
-    const R = small ? 70 : 110, R2 = R * R;
     c.fillStyle = red ? "#ff3b4e" : "#fff";
     for (let i = 0; i < N; i++) {
       DX[i] += DVX[i] * drift;
@@ -552,7 +559,7 @@ export function startScene(root: HTMLElement): () => void {
       }
       let ax = (tx - X[i]) * k, ay = (ty - Y[i]) * k;
       const dx = X[i] - mx, dy = Y[i] - my, d2 = dx * dx + dy * dy;
-      if (d2 < R2) {
+      if (play && d2 < R2 && !near.some((b) => inside(b, X[i], Y[i]))) {
         const d = Math.sqrt(d2) + 0.01, f = 1 - d / R, s2 = f * f * 7;
         ax += (dx / d) * s2 - (dy / d) * s2 * 0.55;
         ay += (dy / d) * s2 + (dx / d) * s2 * 0.55;
