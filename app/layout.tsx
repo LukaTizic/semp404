@@ -7,35 +7,35 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { Analytics } from "./components/analytics";
 
 const description =
-  "Semperor is a frontend developer from Serbia building fast, responsive websites and web apps with React, Next.js and TypeScript. Available for freelance projects.";
+  "Semperor is a software developer from Serbia building fast, responsive websites and web apps with React, Next.js and TypeScript. Available for freelance projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://semperor.dev"),
   title: {
-    default: "Semperor - Frontend Developer",
+    default: "Semperor - Software Developer",
     template: "%s · Semperor",
   },
   description,
   authors: [{ name: "Semperor", url: "https://semperor.dev" }],
   keywords: [
     "Semperor",
-    "frontend developer",
+    "software developer",
     "React developer",
     "Next.js developer",
     "web developer Serbia",
     "freelance web developer",
   ],
   openGraph: {
-    title: "Semperor - Frontend Developer",
+    title: "Semperor - Software Developer",
     description,
     url: "/",
     siteName: "Semperor",
     images: [
       {
-        url: "/og.png",
+        url: "/og.png?v=2",
         width: 1200,
         height: 630,
-        alt: "semperor, frontend developer",
+        alt: "semperor, software developer",
       },
     ],
     locale: "en_US",
@@ -53,13 +53,18 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: "Semperor - Frontend Developer",
+    title: "Semperor - Software Developer",
     description,
     card: "summary_large_image",
-    images: ["/og.png"],
+    images: ["/og.png?v=2"],
   },
+  // ?v= makes browsers and chat apps fetch the new pictures instead of the ones they saved
   icons: {
-    shortcut: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico?v=2", sizes: "16x16 32x32 48x48" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png?v=2",
   },
 };
 const inter = Inter({
