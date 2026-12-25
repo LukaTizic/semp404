@@ -8,8 +8,8 @@ export type Project = {
   github?: string;
 };
 
-/** The two big cards at the top. `id` picks the dot animation drawn by drawPreviews() in the home engine. */
-export const featured: (Project & { id: "hole" | "shop"; isNew?: boolean })[] = [
+/** The full-width card at the top. `id` picks the dot animation drawn by drawPreviews() in the home engine. */
+export const featured: (Project & { id: "hole"; isNew?: boolean })[] = [
   {
     id: "hole",
     isNew: true,
@@ -18,14 +18,6 @@ export const featured: (Project & { id: "hole" | "shop"; isNew?: boolean })[] = 
       "A scroll story that falls into a black hole rendered live in the browser. Every frame traces light along curved paths, past the glowing disk and the photon sphere, through the event horizon, with live readouts of distance, escape speed and time slowdown.",
     tech: ["webgl", "glsl", "javascript"],
     href: "/lab/black-hole",
-  },
-  {
-    id: "shop",
-    title: "Aeterna E-commerce",
-    description:
-      "Explore, choose, and buy products effortlessly with a smooth interface and detailed product information for an optimal shopping experience.",
-    tech: ["nextjs", "typescript", "tailwind", "prisma", "zod", "stripe"],
-    live: "https://aeternaecommerce.vercel.app/",
   },
 ];
 
@@ -36,6 +28,13 @@ export const projects: Project[] = [
       "Interactive periodic table where every element opens into an animated atom, showing its protons, neutrons and electrons, what it's used for, and why some atoms are radioactive.",
     tech: ["nextjs", "typescript", "tailwind"],
     live: "https://atomarium.vercel.app/",
+  },
+  {
+    title: "Aeterna E-commerce",
+    description:
+      "Explore, choose, and buy products effortlessly with a smooth interface and detailed product information for an optimal shopping experience.",
+    tech: ["nextjs", "typescript", "tailwind", "prisma", "zod", "stripe"],
+    live: "https://aeternaecommerce.vercel.app/",
   },
   {
     title: "Inside a Mechanical Watch",

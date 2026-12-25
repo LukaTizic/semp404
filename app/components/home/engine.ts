@@ -162,7 +162,7 @@ export function startScene(root: HTMLElement): () => void {
     hacking = false;
   }
 
-  /* ---------- dot previews for the two big cards ---------- */
+  /* ---------- dot preview for the big card ---------- */
   const pvs: Preview[] = (Array.from(root.querySelectorAll("canvas[data-v]")) as HTMLCanvasElement[])
     .map((c) => ({ c, g: c.getContext("2d") as CanvasRenderingContext2D, on: true, w: 0, h: 0 }))
     .filter((p) => p.g);
@@ -173,108 +173,24 @@ export function startScene(root: HTMLElement): () => void {
     }),
   );
   pvs.forEach((p) => io.observe(p.c));
-  const HOLE = Array.from({ length: 900 }, () => {
+  const HOLE = Array.from({ length: 1700 }, () => {
     const k = Math.random();
     return { r: 1.7 + k * k * 2.8, a: Math.random() * TAU, s: 0.6 + Math.random() * 0.8, b: Math.random() };
   });
-  const HALO = Array.from({ length: 320 }, () => ({ a: Math.random() * TAU, r: 1.28 + Math.random() * 0.22, b: Math.random() }));
-  /* the shop: its name in solid dots, with the black hole in the card on the left pulling at it. The near side
-     stretches, dots tear off and leave the card, and drawInfall() picks them up on the other side. The path is
-     "aeterna." in the store's own font (Plus Jakarta Sans, OFL), centred and 200 units wide. */
-  const WORDMARK =
-    "M-90.1 17.6Q-93.2 17.6 -95.4 16.7Q-97.6 15.7 -98.8 13.8Q-100 12 -100 9.5Q-100 7.1 -98.9 5.3Q-97.8 3.4 -95.6 2.2Q-93.3 0.9 -90 0.4L-82.1 -0.8V-1.6Q-82.1 -3.2 -83.4 -4.3Q-84.7 -5.4 -86.9 -5.4Q-88.9 -5.4 -90.5 -4.2Q-92.1 -3.1 -92.8 -1.2L-99 -4.2Q-98.2 -6.6 -96.4 -8.3Q-94.6 -10 -92 -10.9Q-89.5 -11.8 -86.5 -11.8Q-82.9 -11.8 -80.2 -10.6Q-77.4 -9.3 -75.9 -7Q-74.4 -4.7 -74.4 -1.6V17H-81.6V14.3Q-82.1 14.9 -82.6 15.2Q-84.1 16.5 -86 17.1Q-87.8 17.6 -90.1 17.6ZM-82.1 4.9 -88.6 6Q-90.2 6.3 -91.1 7.1Q-92 7.8 -92 9.2Q-92 10.5 -91 11.2Q-90 12 -88.6 12Q-86.6 12 -85.2 11.1Q-83.8 10.3 -82.9 8.9Q-82.1 7.5 -82.1 5.7ZM-56.4 17.6Q-60.9 17.6 -64.2 15.7Q-67.5 13.7 -69.3 10.3Q-71.1 6.9 -71.1 2.8Q-71.1 -1.4 -69.2 -4.7Q-67.3 -8 -64.1 -9.9Q-60.9 -11.8 -56.9 -11.8Q-53.5 -11.8 -50.9 -10.8Q-48.4 -9.7 -46.6 -7.8Q-44.8 -5.9 -43.9 -3.4Q-42.9 -0.9 -42.9 2.1Q-42.9 2.9 -43 3.7Q-43.1 4.5 -43.3 5.1H-63.1Q-62.9 6.2 -62.5 7.1Q-61.8 8.9 -60.2 9.9Q-58.6 10.9 -56.3 10.9Q-54.2 10.9 -52.7 10.1Q-51.3 9.3 -50.4 7.8L-44.2 10.8Q-45 12.8 -46.8 14.4Q-48.6 15.9 -51 16.8Q-53.5 17.6 -56.4 17.6ZM-62.9 -0.6H-51.2Q-51.2 -1.3 -51.4 -1.9Q-52 -3.6 -53.4 -4.6Q-54.8 -5.6 -56.9 -5.6Q-58.9 -5.6 -60.4 -4.7Q-61.8 -3.7 -62.5 -1.8Q-62.7 -1.2 -62.9 -0.6ZM-26.1 17.3Q-31.2 17.3 -34 14.6Q-36.8 11.8 -36.8 6.8V-4.5H-41.6V-11.2H-41.3Q-39.1 -11.2 -38 -12.3Q-36.8 -13.4 -36.8 -15.6V-17.6H-29.1V-11.2H-22.4V-4.5H-29.1V6.3Q-29.1 7.8 -28.5 8.7Q-28 9.7 -26.9 10.1Q-25.8 10.6 -24.2 10.6Q-23.9 10.6 -23.4 10.6Q-22.9 10.5 -22.4 10.5V17Q-23.2 17.1 -24.2 17.2Q-25.2 17.3 -26.1 17.3ZM-5.6 17.6Q-10.1 17.6 -13.4 15.7Q-16.7 13.7 -18.5 10.3Q-20.3 6.9 -20.3 2.8Q-20.3 -1.4 -18.4 -4.7Q-16.5 -8 -13.3 -9.9Q-10.1 -11.8 -6.1 -11.8Q-2.7 -11.8 -0.1 -10.8Q2.5 -9.7 4.2 -7.8Q6 -5.9 7 -3.4Q7.9 -0.9 7.9 2.1Q7.9 2.9 7.8 3.7Q7.7 4.5 7.5 5.1H-12.2Q-12.1 6.2 -11.7 7.1Q-10.9 8.9 -9.3 9.9Q-7.7 10.9 -5.5 10.9Q-3.4 10.9 -1.9 10.1Q-0.4 9.3 0.4 7.8L6.6 10.8Q5.8 12.8 4 14.4Q2.2 15.9 -0.2 16.8Q-2.7 17.6 -5.6 17.6ZM-12.1 -0.6H-0.3Q-0.4 -1.3 -0.6 -1.9Q-1.2 -3.6 -2.6 -4.6Q-4 -5.6 -6.1 -5.6Q-8.1 -5.6 -9.5 -4.7Q-11 -3.7 -11.7 -1.8Q-11.9 -1.2 -12.1 -0.6ZM11.2 17V-11.2H18.4V-7Q19.3 -9.3 21 -10.3Q23.1 -11.5 26.1 -11.5H27.7V-4.8H25.3Q22.4 -4.8 20.7 -3.1Q18.9 -1.3 18.9 1.8V17ZM29.8 17V-11.2H37.1V-7.8Q38.1 -9.6 39.9 -10.7Q42 -11.8 45 -11.8Q48.2 -11.8 50.6 -10.5Q53 -9.2 54.4 -6.8Q55.7 -4.3 55.7 -1.1V17H47.9V0.5Q47.9 -1.1 47.3 -2.3Q46.6 -3.5 45.5 -4.2Q44.3 -4.9 42.8 -4.9Q41.3 -4.9 40.1 -4.2Q38.9 -3.5 38.2 -2.3Q37.6 -1.1 37.6 0.5V17ZM68.3 17.6Q65.2 17.6 63 16.7Q60.8 15.7 59.6 13.8Q58.4 12 58.4 9.5Q58.4 7.1 59.5 5.3Q60.6 3.4 62.8 2.2Q65.1 0.9 68.4 0.4L76.2 -0.8V-1.6Q76.2 -3.2 75 -4.3Q73.7 -5.4 71.5 -5.4Q69.5 -5.4 67.9 -4.2Q66.3 -3.1 65.6 -1.2L59.4 -4.2Q60.2 -6.6 62 -8.3Q63.8 -10 66.4 -10.9Q68.9 -11.8 71.9 -11.8Q75.5 -11.8 78.2 -10.6Q81 -9.3 82.5 -7Q84 -4.7 84 -1.6V17H76.8V14.3Q76.3 14.9 75.8 15.2Q74.3 16.5 72.4 17.1Q70.6 17.6 68.3 17.6ZM76.2 4.9 69.8 6Q68.2 6.3 67.3 7.1Q66.4 7.8 66.4 9.2Q66.4 10.5 67.4 11.2Q68.4 12 69.8 12Q71.7 12 73.2 11.1Q74.6 10.3 75.4 8.9Q76.2 7.5 76.2 5.7ZM92.2 17V9.3H100V17Z";
-  // t0 and slow: when a dot tears off and how long it takes. pull: how loose it is, more on the left.
-  type Dot = { x: number; y: number; z: number; b: number; t0: number; slow: number; pull: number; q: number };
-  const looseDot = (x: number, y: number, z: number, b: number): Dot => {
-    const near = (1 - x) / 2;
-    return { x, y, z, b, t0: Math.random(), slow: 0.85 + Math.random() * 0.4, pull: Math.random() < 0.05 + 0.5 * near ** 2.4 ? 1 : 0, q: Math.random() - 0.5 };
-  };
-  const WORD: Dot[] = [];
-  // one closed outline per contour, so no dots are drawn between letters
-  for (const d of WORDMARK.match(/M[^M]+/g) || []) {
-    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    path.setAttribute("d", d);
-    const len = path.getTotalLength(), n = Math.round(len / 1.1);
-    for (let k = 0; k < n; k++) {
-      const q = path.getPointAtLength((k / n) * len), x = q.x / 100, y = q.y / 100;
-      WORD.push(looseDot(x, y, 0.06, 1.1));
-      if (k % 2 === 0) WORD.push(looseDot(x, y, -0.06, 0.3));
-      if (k % 5 === 0) WORD.push(looseDot(x, y, 0, 0.26));
-    }
-  }
-  const probe = document.createElement("canvas").getContext("2d"), wordShape = new Path2D(WORDMARK);
-  if (probe)
-    for (let y = -24; y <= 24; y += 1.7)
-      for (let x = -100; x <= 100; x += 1.7) if (probe.isPointInPath(wordShape, x, y)) WORD.push(looseDot(x / 100, y / 100, 0.06, 0.6));
-  // overall speed of the wordmark and the dots falling into the hole. Lower is slower.
-  const PACE = 0.55;
-  // how hard the hole pulls: a steady tug that slowly builds up, then lets go (18 seconds at a pace of 1)
-  const SURGE = 18;
-  const tug = (tt: number) => {
-    const u = tt % SURGE;
-    return 0.34 + 0.04 * Math.sin((tt / SURGE) * TAU * 3) + 0.6 * (u < 11 ? 0.5 - 0.5 * Math.cos((u / 11) * Math.PI) : 0.5 + 0.5 * Math.cos(Math.min(1, (u - 11) / 5) * Math.PI));
-  };
-  const TEAR = 14;
-
-  function drawWord(c: CanvasRenderingContext2D, w: number, h: number, time: number) {
-    const tt = time * PACE;
-    const S = w * 0.325, cx = w * 0.575, cy = h * 0.5, sinkY = h * 0.45, size = Math.max(0.95, w / 480);
-    const g = tug(tt), yaw = 0.2 * Math.sin(tt * 0.25) + 0.12, cs = Math.cos(yaw), sn = Math.sin(yaw);
-    const glint = ((tt % 9) / 9) * 4 - 1.6;
-    for (const k of WORD) {
-      const near = (1 - k.x) / 2;
-      const wx = k.x * cs + k.z * sn, wz = -k.x * sn + k.z * cs, p = 4 / (4 - wz);
-      let x = cx + wx * S * p, y = cy + (k.y * 0.98 + wz * 0.12) * S * p, b = k.b * (0.86 + 0.3 * wz);
-      const light = Math.exp(-(((k.x + k.y * 0.6 - glint) / 0.12) ** 2));
-      b += light * (k.z > 0 ? 0.6 : 0.15);
-      // the whole shape leans in, the near end stretches out into a point
-      const st = g * near ** 3.6;
-      x -= st * w * (0.115 + 0.018 * k.q);
-      y += (sinkY - y) * Math.min(0.75, st * 0.5);
-      if (k.pull) {
-        // tears off, speeds up as it falls, then a new dot settles in its place
-        const u = (tt / (TEAR * k.slow) + k.t0) % 1, fall = 0.42;
-        if (u < fall) {
-          const v = u / fall, f = v ** 2.6, end = -w * 0.04;
-          y += (sinkY + k.q * h * 0.07 - y) * (1 - (1 - v) ** 1.6) + Math.sin(v * Math.PI * 2 + k.q * 9) * h * 0.018 * v;
-          x += (end - x) * f;
-          b = Math.min(1, b * (0.8 + 0.9 * v));
-          for (let q = 0, n = 1 + Math.round(f * 4); q < n; q++) {
-            c.globalAlpha = Math.max(0, b * (1 - q / n));
-            c.fillRect(x + q * size * 2.6, y, size, size);
-          }
-          continue;
-        }
-        b *= Math.min(1, (u - fall) / 0.16);
-      }
-      if (b < 0.02) continue;
-      c.globalAlpha = Math.min(1, b);
-      c.fillRect(x, y, size * p, size * p);
-    }
-  }
-
-  // the same dots arriving in the black hole's card: in from the right edge, then around and down into the disk
-  const FALL = Array.from({ length: 520 }, () => ({ t0: Math.random(), slow: 0.8 + Math.random() * 0.5, q: Math.random() - 0.5, b: 0.45 + Math.random() * 0.55 }));
-  function drawInfall(c: CanvasRenderingContext2D, w: number, h: number, S: number, time: number, front: boolean) {
-    const tt = time * PACE;
-    const g = tug(tt - 1.5);
-    for (const k of FALL) {
-      if (Math.abs(k.q) * 2 > 0.45 + g * 0.6) continue;
-      const v = (tt / (12 * k.slow) + k.t0) % 1, a = v ** 1.6 * TAU * 1.7 + k.q * 0.35 * v;
-      const r = (w * 0.52) * (1 - v) ** 1.5 + S * 1.3 * (1 - (1 - v) ** 1.5), sn = Math.sin(a);
-      if (sn > 0 !== front) continue;
-      const x = Math.cos(a) * r, y = sn * r * 0.2 + k.q * h * 0.07 * (1 - v);
-      c.globalAlpha = k.b * Math.min(1, v * 14) * Math.min(1, (1 - v) * 6) * (front ? 0.95 : 0.6);
-      c.fillRect(w / 2 + x, h / 2 + y - x * 0.06 * Math.min(1, v * 2 + 0.6), 1.25, 1.25);
-    }
-  }
-
+  const HALO = Array.from({ length: 420 }, () => ({ a: Math.random() * TAU, r: 1.28 + Math.random() * 0.22, b: Math.random() }));
+  // speed of the black hole and of the stars it pulls in. Lower is slower.
+  const HOLE_PACE = 0.4;
+  const STAR_PACE = 0.45;
+  // radius of the hole, from the size of its card
+  const holeSize = (w: number, h: number) => Math.min(w, h) * (w > 700 ? 0.17 : 0.14);
   /* The stars behind the page fall into the same black hole. frame() bends their paths towards `sink` and lists the
      ones that have crossed into its card in `caught`, so each star is one dot all the way in. Where a star goes
      under, the ring lights up for a moment. */
   const RING = 160;
   const glow = new Float32Array(RING);
   const sink = { on: 0, x: 0, y: 0, s: 1, left: 0, top: 0, right: 0, bottom: 0 };
+  // screen refreshes since the last frame, counted at 60 a second, so a 144 Hz monitor doesn't run faster
+  let step = 1, last = 0;
   let caught: { x: number; y: number; a: number; s: number }[] = [];
   const drawCaught = (c: CanvasRenderingContext2D, w: number, h: number, front: boolean) => {
     for (const k of caught) {
@@ -299,9 +215,9 @@ export function startScene(root: HTMLElement): () => void {
       c.setTransform(d, 0, 0, d, 0, 0);
       c.clearRect(0, 0, w, h);
       c.fillStyle = "#fff";
-      const tt = reduce.matches ? 3 : t;
-      if (p.c.dataset.v === "hole") {
-        const cx = w / 2, cy = h / 2, S = Math.min(w, h) * 0.14;
+      const tt = reduce.matches ? 3 : t * HOLE_PACE;
+      {
+        const cx = w / 2, cy = h / 2, S = holeSize(w, h), dot = w > 700 ? 1.6 : 1.3;
         const disk = (front: boolean) => {
           for (const k of HOLE) {
             const a = k.a + (tt * k.s * 0.9) / (k.r * Math.sqrt(k.r));
@@ -309,14 +225,11 @@ export function startScene(root: HTMLElement): () => void {
             if (sn > 0 !== front) continue;
             const x = Math.cos(a) * k.r * S, y = sn * k.r * S * 0.17, dop = 0.5 + 0.5 * Math.cos(a);
             c.globalAlpha = (0.25 + 0.75 * dop) * (0.4 + 0.6 * k.b) * (1.1 - (k.r - 1.7) / 3.2);
-            c.fillRect(cx + x, cy + y - x * 0.06, 1.3, 1.3);
+            c.fillRect(cx + x, cy + y - x * 0.06, dot, dot);
           }
         };
-        // only when the cards sit side by side, so the dots have somewhere to come from
-        const fed = window.innerWidth > 700 && !reduce.matches;
         disk(false);
         drawCaught(c, w, h, false);
-        if (fed) drawInfall(c, w, h, S, tt, false);
         for (const k of HALO) {
           const a = k.a + tt * 0.05, top = Math.sin(a) < 0;
           c.globalAlpha = (top ? 0.75 : 0.35) * (0.4 + 0.6 * k.b);
@@ -332,13 +245,10 @@ export function startScene(root: HTMLElement): () => void {
           const a = (i / RING) * TAU, l = glow[i], z = 1.1 + l * 0.9;
           c.globalAlpha = Math.min(1, 0.55 + 0.45 * Math.sin((i - tt * 5.1) * 1.7) + l);
           c.fillRect(cx + Math.cos(a) * S * (1.07 + l * 0.04) - l * 0.4, cy + Math.sin(a) * S * (1.07 + l * 0.04) - l * 0.4, z, z);
-          glow[i] = l * 0.93;
+          glow[i] = l * 0.93 ** step;
         }
         disk(true);
         drawCaught(c, w, h, true);
-        if (fed) drawInfall(c, w, h, S, tt, true);
-      } else {
-        drawWord(c, w, h, tt);
       }
       c.globalAlpha = 1;
     }
@@ -538,6 +448,9 @@ export function startScene(root: HTMLElement): () => void {
   function frame(now: number) {
     const c = g as CanvasRenderingContext2D;
     const t = (now - t0) / 1000, rm = reduce.matches;
+    step = last ? Math.max(0, Math.min(3, (now - last) / (1000 / 60))) : 1;
+    last = now;
+    const pace = STAR_PACE * sink.on * step, drift = step * (1 - 0.5 * sink.on);
     const wr = ws.getBoundingClientRect(), hr = hs.getBoundingClientRect();
     const heroOn = wr.bottom > H * 0.28, helloOn = !heroOn && hr.top < H * 0.82 && hr.bottom > H * 0.05;
     const mode = heroOn ? 1 : helloOn ? 2 : 0;
@@ -563,12 +476,12 @@ export function startScene(root: HTMLElement): () => void {
     const holePv = pvs.find((p) => p.c.dataset.v === "hole");
     const pr = holePv?.c.getBoundingClientRect();
     const seen = !!pr && pr.width > 0 && mode === 0 && !rm && pr.bottom > pr.height * 0.35 && pr.top < H - pr.height * 0.35;
-    sink.on += ((seen ? 1 : 0) - sink.on) * 0.03;
+    sink.on += ((seen ? 1 : 0) - sink.on) * 0.03 * step;
     if (sink.on < 0.004) sink.on = 0;
     if (pr) {
       sink.x = pr.left + pr.width / 2;
       sink.y = pr.top + pr.height / 2;
-      sink.s = Math.min(pr.width, pr.height) * 0.14;
+      sink.s = holeSize(pr.width, pr.height);
       sink.left = pr.left;
       sink.top = pr.top;
       sink.right = pr.right;
@@ -579,8 +492,8 @@ export function startScene(root: HTMLElement): () => void {
     const R = small ? 70 : 110, R2 = R * R;
     c.fillStyle = red ? "#ff3b4e" : "#fff";
     for (let i = 0; i < N; i++) {
-      DX[i] += DVX[i];
-      DY[i] += DVY[i];
+      DX[i] += DVX[i] * drift;
+      DY[i] += DVY[i] * drift;
       if (DX[i] < -10) DX[i] += W + 20; else if (DX[i] > W + 10) DX[i] -= W + 20;
       if (DY[i] < -10) DY[i] += H + 20; else if (DY[i] > H + 10) DY[i] -= H + 20;
       let tx: number, ty: number, ta: number, k = 0.055, damp = 0.82;
@@ -609,10 +522,10 @@ export function startScene(root: HTMLElement): () => void {
           const rx = DX[i] - sink.x, ry = DY[i] - sink.y, d = Math.hypot(rx, ry) + 0.01, far = d / sink.s;
           // near: 0 out on the page, 1 at the ring. Close in, paths flatten into the disk and turn faster than they fall
           const near = Math.max(0, 1 - far / 7), sq = 1 - 0.8 * near ** 0.7, e = Math.hypot(rx, ry / sq) + 0.01;
-          const fall = (0.07 + 0.6 / (1 + (far * 0.16) ** 2)) * (0.6 + MAG[i] * 0.2) * (1 - 0.55 * near) * sink.on;
-          const turn = (0.1 + 2.1 * near ** 1.3) * sink.on;
+          const fall = (0.07 + 0.6 / (1 + (far * 0.16) ** 2)) * (0.6 + MAG[i] * 0.2) * (1 - 0.55 * near) * pace;
+          const turn = (0.1 + 2.1 * near ** 1.3) * pace;
           DX[i] += (-rx / d) * fall + (-ry / sq / e) * turn;
-          DY[i] += (-ry / d) * fall + ((rx * sq) / e) * turn - ry * 0.012 * near * sink.on;
+          DY[i] += (-ry / d) * fall + ((rx * sq) / e) * turn - ry * 0.012 * near * pace;
           loose = 1 - sink.on * (1 - Math.min(1, far / 12));
           if (e < sink.s * 1.25) {
             // swallowed: light the ring there, and let a new star fade in somewhere else on the page
