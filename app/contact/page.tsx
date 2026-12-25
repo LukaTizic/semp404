@@ -9,7 +9,7 @@ import { EMAIL, LINKS } from "../data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Semperor, freelance frontend developer: new websites, web apps and redesigns.",
+    "Get in touch with Semperor, freelance software developer: new websites, web apps and redesigns.",
 };
 
 const direct = [
