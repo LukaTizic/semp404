@@ -269,6 +269,22 @@ export function startScene(root: HTMLElement): () => void {
     }
   }
 
+  /* The stars behind the page fall into the same black hole. frame() bends their paths towards `sink` and lists the
+     ones that have crossed into its card in `caught`, so each star is one dot all the way in. Where a star goes
+     under, the ring lights up for a moment. */
+  const RING = 160;
+  const glow = new Float32Array(RING);
+  const sink = { on: 0, x: 0, y: 0, s: 1, left: 0, top: 0, right: 0, bottom: 0 };
+  let caught: { x: number; y: number; a: number; s: number }[] = [];
+  const drawCaught = (c: CanvasRenderingContext2D, w: number, h: number, front: boolean) => {
+    for (const k of caught) {
+      const x = k.x - sink.left, y = k.y - sink.top;
+      if (y - h / 2 + (x - w / 2) * 0.06 > 0 !== front) continue;
+      c.globalAlpha = k.a;
+      c.fillRect(x, y, k.s, k.s);
+    }
+  };
+
   function drawPreviews(t: number) {
     for (const p of pvs) {
       if (!p.on) continue;
@@ -299,6 +315,7 @@ export function startScene(root: HTMLElement): () => void {
         // only when the cards sit side by side, so the dots have somewhere to come from
         const fed = window.innerWidth > 700 && !reduce.matches;
         disk(false);
+        drawCaught(c, w, h, false);
         if (fed) drawInfall(c, w, h, S, tt, false);
         for (const k of HALO) {
           const a = k.a + tt * 0.05, top = Math.sin(a) < 0;
@@ -311,12 +328,14 @@ export function startScene(root: HTMLElement): () => void {
         c.arc(cx, cy, S * 1.06, 0, TAU);
         c.fill();
         c.fillStyle = "#fff";
-        for (let i = 0; i < 160; i++) {
-          const a = (i / 160) * TAU + tt * 0.2;
-          c.globalAlpha = 0.55 + 0.45 * Math.sin(i * 1.7);
-          c.fillRect(cx + Math.cos(a) * S * 1.07, cy + Math.sin(a) * S * 1.07, 1.1, 1.1);
+        for (let i = 0; i < RING; i++) {
+          const a = (i / RING) * TAU, l = glow[i], z = 1.1 + l * 0.9;
+          c.globalAlpha = Math.min(1, 0.55 + 0.45 * Math.sin((i - tt * 5.1) * 1.7) + l);
+          c.fillRect(cx + Math.cos(a) * S * (1.07 + l * 0.04) - l * 0.4, cy + Math.sin(a) * S * (1.07 + l * 0.04) - l * 0.4, z, z);
+          glow[i] = l * 0.93;
         }
         disk(true);
+        drawCaught(c, w, h, true);
         if (fed) drawInfall(c, w, h, S, tt, true);
       } else {
         drawWord(c, w, h, tt);
@@ -540,6 +559,22 @@ export function startScene(root: HTMLElement): () => void {
       mxs += (mx - W / 2 - mxs) * 0.05;
       mys += (my - H / 2 - mys) * 0.05;
     }
+    // the hole pulls while its card is on screen and the stars are free to drift
+    const holePv = pvs.find((p) => p.c.dataset.v === "hole");
+    const pr = holePv?.c.getBoundingClientRect();
+    const seen = !!pr && pr.width > 0 && mode === 0 && !rm && pr.bottom > pr.height * 0.35 && pr.top < H - pr.height * 0.35;
+    sink.on += ((seen ? 1 : 0) - sink.on) * 0.03;
+    if (sink.on < 0.004) sink.on = 0;
+    if (pr) {
+      sink.x = pr.left + pr.width / 2;
+      sink.y = pr.top + pr.height / 2;
+      sink.s = Math.min(pr.width, pr.height) * 0.14;
+      sink.left = pr.left;
+      sink.top = pr.top;
+      sink.right = pr.right;
+      sink.bottom = pr.bottom;
+    }
+    caught = [];
     c.clearRect(0, 0, W, H);
     const R = small ? 70 : 110, R2 = R * R;
     c.fillStyle = red ? "#ff3b4e" : "#fff";
@@ -569,8 +604,30 @@ export function startScene(root: HTMLElement): () => void {
         ty = hcy + hello.y[hi];
         ta = hello.e[hi] === 2 ? 0.95 : 0.55;
       } else {
-        tx = DX[i] + mxs / (50 / MAG[i]);
-        ty = DY[i] + mys / (50 / MAG[i]);
+        let loose = 1;
+        if (sink.on && DA[i]) {
+          const rx = DX[i] - sink.x, ry = DY[i] - sink.y, d = Math.hypot(rx, ry) + 0.01, far = d / sink.s;
+          // near: 0 out on the page, 1 at the ring. Close in, paths flatten into the disk and turn faster than they fall
+          const near = Math.max(0, 1 - far / 7), sq = 1 - 0.8 * near ** 0.7, e = Math.hypot(rx, ry / sq) + 0.01;
+          const fall = (0.07 + 0.6 / (1 + (far * 0.16) ** 2)) * (0.6 + MAG[i] * 0.2) * (1 - 0.55 * near) * sink.on;
+          const turn = (0.1 + 2.1 * near ** 1.3) * sink.on;
+          DX[i] += (-rx / d) * fall + (-ry / sq / e) * turn;
+          DY[i] += (-ry / d) * fall + ((rx * sq) / e) * turn - ry * 0.012 * near * sink.on;
+          loose = 1 - sink.on * (1 - Math.min(1, far / 12));
+          if (e < sink.s * 1.25) {
+            // swallowed: light the ring there, and let a new star fade in somewhere else on the page
+            const at = Math.round((Math.atan2(ry, rx) / TAU + 1) * RING);
+            for (let j = -4; j <= 4; j++) glow[(at + j + RING) % RING] = Math.min(1, glow[(at + j + RING) % RING] + 0.55 * (1 - Math.abs(j) / 5));
+            // (the more outward of two random spots, so the edges of the page never run empty)
+            const x1 = Math.random() * W, y1 = Math.random() * H, x2 = Math.random() * W, y2 = Math.random() * H;
+            const one = Math.abs(x1 - W / 2) > Math.abs(x2 - W / 2);
+            X[i] = DX[i] = one ? x1 : x2;
+            Y[i] = DY[i] = one ? y1 : y2;
+            VX[i] = VY[i] = A[i] = 0;
+          }
+        }
+        tx = DX[i] + (mxs / (50 / MAG[i])) * loose;
+        ty = DY[i] + (mys / (50 / MAG[i])) * loose;
         // dust dims while particles write a word; on phones the hero has no particle word, so it stays full
         ta = DA[i] * (mode === 2 || (mode === 1 && wordOn) ? 0.6 : 1);
         k = 0.012;
@@ -596,6 +653,11 @@ export function startScene(root: HTMLElement): () => void {
       if (A[i] < 0.02 || X[i] < -4 || Y[i] < -4 || X[i] > W + 4 || Y[i] > H + 4) continue;
       const sp = Math.min(1, (VX[i] * VX[i] + VY[i] * VY[i]) * 0.02);
       c.globalAlpha = Math.min(1, A[i] * (rm ? 1 : 0.88 + 0.12 * Math.sin(t * 2 + PH[i] * 3)) + sp * 0.3);
+      if (sink.on && X[i] > sink.left && X[i] < sink.right && Y[i] > sink.top && Y[i] < sink.bottom) {
+        // this one is over the black hole's card, which draws it itself
+        caught.push({ x: X[i], y: Y[i], a: c.globalAlpha * Math.min(1, 0.5 + sink.on), s: SZ[i] });
+        continue;
+      }
       c.fillRect(X[i], Y[i], SZ[i], SZ[i]);
     }
     c.globalAlpha = 1;
