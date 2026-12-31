@@ -37,6 +37,13 @@ export const projects: Project[] = [
     live: "https://aeternaecommerce.vercel.app/",
   },
   {
+    title: "Bluedit App",
+    description:
+      "A developer-focused Q&A platform where users can post questions, get answers, vote, and track technical discussions efficiently.",
+    tech: ["nextjs", "typescript", "tailwind", "mongodb", "prismjs", "tinymce", "radix"],
+    live: "https://bluedit-six.vercel.app/",
+  },
+  {
     title: "Inside a Mechanical Watch",
     description:
       "A 3D watch that keeps your local time, with a balance wheel beating six times a second. Scroll and it takes itself apart into labelled layers, then walks you through the mainspring, gear train, escapement and balance.",
@@ -112,12 +119,6 @@ export const projects: Project[] = [
       "Interactive map of Europe from 2000 BC to today. Drag the timeline to watch the borders change, and open any of 105 famous battles to see who fought, why, and what changed afterwards.",
     tech: ["nextjs", "typescript", "d3"],
     live: "https://battlesthatshapedeurope.vercel.app/",
-  },
-  {
-    title: "Bluedit App",
-    description:
-      "A developer-focused Q&A platform where users can post questions, get answers, vote, and track technical discussions efficiently.",
-    tech: ["nextjs", "typescript", "tailwind", "mongodb", "prismjs", "tinymce", "radix"],
   },
   {
     title: "Carhub App",
